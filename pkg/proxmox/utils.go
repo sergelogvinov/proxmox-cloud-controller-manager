@@ -57,14 +57,27 @@ func SplitTrim(s string, sep rune) []string {
 	return strings.FieldsFunc(s, f)
 }
 
-// ParseCIDRRuleset parses a comma separated list of CIDRs and returns two slices of *net.IPNet, the first being the allow list, the second be the disallow list
+// ParseCIDRRuleset parses a comma separated list of CIDRs and returns two slices of *net.IPNet, the first being the allow list, the second be the disallow list.
+// It returns an error if an allowed CIDR overlaps an ignored one.
 func ParseCIDRRuleset(cidrList string) (allowList, ignoreList []*net.IPNet, err error) {
-	cidrlist := SplitTrim(cidrList, ',')
-	if len(cidrlist) == 0 {
-		return []*net.IPNet{}, []*net.IPNet{}, nil
+	allowList, ignoreList = parseCIDRRules(cidrList)
+
+	// Check for no interactions
+	for _, n1 := range allowList {
+		for _, n2 := range ignoreList {
+			if checkIPIntersects(n1, n2) {
+				return nil, nil, fmt.Errorf(ErrorCIDRConflict, n1.String(), n2.String())
+			}
+		}
 	}
 
-	for _, item := range cidrlist {
+	return allowList, ignoreList, nil
+}
+
+// parseCIDRRules parses a comma separated list of CIDRs into allowed and ignored (prefixed with `!`) CIDRs, skipping invalid items.
+// Overlapping allowed and ignored CIDRs are kept.
+func parseCIDRRules(cidrList string) (allowList, ignoreList []*net.IPNet) {
+	for _, item := range SplitTrim(cidrList, ',') {
 		item, isIgnore := strings.CutPrefix(item, "!")
 
 		_, cidr, err := net.ParseCIDR(item)
@@ -81,16 +94,7 @@ func ParseCIDRRuleset(cidrList string) (allowList, ignoreList []*net.IPNet, err 
 		allowList = append(allowList, cidr)
 	}
 
-	// Check for no interactions
-	for _, n1 := range allowList {
-		for _, n2 := range ignoreList {
-			if checkIPIntersects(n1, n2) {
-				return nil, nil, fmt.Errorf(ErrorCIDRConflict, n1.String(), n2.String())
-			}
-		}
-	}
-
-	return allowList, ignoreList, nil
+	return allowList, ignoreList
 }
 
 // ParseCIDRList parses a comma separated list of CIDRs and returns a slice of *net.IPNet ignoring errors
