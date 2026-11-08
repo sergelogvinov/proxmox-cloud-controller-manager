@@ -88,6 +88,7 @@ var (
 	ErrInvalidAuthCredentials = errors.New("must specify one of user, token or file credentials, not multiple")
 	ErrInvalidCloudConfig     = errors.New("invalid cloud config")
 	ErrInvalidNetworkMode     = fmt.Errorf("invalid network mode, valid modes are %v", ValidNetworkModes)
+	ErrInvalidProvider        = fmt.Errorf("invalid provider, valid providers are %v", provider.IDTypes)
 )
 
 // ReadCloudConfig reads cloud config from a reader.
@@ -124,6 +125,10 @@ func ReadCloudConfig(config io.Reader) (ClustersConfig, error) {
 
 	if cfg.Features.Provider == "" {
 		cfg.Features.Provider = provider.ProviderIDTypeDefault
+	}
+
+	if !cfg.Features.Provider.IsValid() {
+		return ClustersConfig{}, fmt.Errorf("%w, got %q", ErrInvalidProvider, cfg.Features.Provider)
 	}
 
 	if cfg.Features.Network.Mode == "" {

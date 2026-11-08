@@ -140,3 +140,26 @@ func TestParseProviderID(t *testing.T) {
 		})
 	}
 }
+
+func TestIDTypeIsValid(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		idType   provider.IDType
+		expected bool
+	}{
+		{idType: provider.ProviderIDTypeDefault, expected: true},
+		{idType: provider.ProviderIDTypeCapmox, expected: true},
+		{idType: "", expected: false},
+		{idType: "capmx", expected: false},
+		{idType: "Capmox", expected: false},
+	}
+
+	for _, testCase := range tests {
+		t.Run(fmt.Sprintf("%q", testCase.idType), func(t *testing.T) {
+			t.Parallel()
+
+			assert.Equal(t, testCase.expected, testCase.idType.IsValid())
+		})
+	}
+}

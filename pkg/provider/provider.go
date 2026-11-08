@@ -20,6 +20,7 @@ package provider
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -38,6 +39,14 @@ const (
 	// ProviderIDTypeCapmox marks a providerID in the "proxmox://uuid" form.
 	ProviderIDTypeCapmox IDType = "capmox"
 )
+
+// IDTypes lists every known providerID type.
+var IDTypes = []IDType{ProviderIDTypeDefault, ProviderIDTypeCapmox}
+
+// IsValid reports whether t is a known providerID type.
+func (t IDType) IsValid() bool {
+	return slices.Contains(IDTypes, t)
+}
 
 // ID is the structured representation of a parsed Proxmox providerID.
 type ID struct {
