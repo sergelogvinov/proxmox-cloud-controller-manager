@@ -47,7 +47,7 @@ features:
 
 ## Example configuration
 
-The following is example configuration which sets IP addresses from 192.168.0.1 - 192.168.255.254 and 2001:0db8:85a3:0000:0000:8a2e:0370:0000 - 2001:0db8:85a3:0000:0000:8a2e:0370:ffff as "external" addresses. All other IPs from subnet 10.0.0.0/8 will be ignored.
+The following is example configuration which sets IP addresses from 192.168.0.1 - 192.168.255.254 and 2001:0db8:85a3:0000:0000:8a2e:0370:0000 - 2001:0db8:85a3:0000:0000:8a2e:0370:ffff as "external" addresses, and removes all IPs from subnet 10.0.0.0/8 from the node addresses.
 
 To use any mode other than default specify the following configuration:
 
@@ -55,7 +55,8 @@ To use any mode other than default specify the following configuration:
 features:
   network:
     mode: auto
-    external_ip_cidrs: '192.168.0.0/16,2001:db8:85a3::8a2e:370:7334/112,!10.0.0.0/8'
+    external_ip_cidrs: '192.168.0.0/16,2001:db8:85a3::8a2e:370:7334/112'
+    ip_sort_order: '!10.0.0.0/8'
 ```
 
 Further configuration options are available as well. We can disable ipv6 support entirely and provide an order to sort IP addresses in (with any that don't match just being kept in whatever order the make it into the list):
