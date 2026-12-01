@@ -9,7 +9,7 @@ require (
 	github.com/pkg/errors v0.9.1
 	github.com/sergelogvinov/go-proxmox-pool v0.2.1-0.20261021123807-85c979d9e23e
 	github.com/sergelogvinov/go-proxmox-rest v0.1.2-0.20261021120947-507754eb5acd
-	github.com/spf13/pflag v1.0.10
+	github.com/spf13/pflag v1.1.0
 	github.com/stretchr/testify v1.12.1
 	go.uber.org/multierr v1.11.0
 	gopkg.in/yaml.v3 v3.0.1
