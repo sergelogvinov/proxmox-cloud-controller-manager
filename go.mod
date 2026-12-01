@@ -8,7 +8,7 @@ go 1.27.1
 require (
 	github.com/pkg/errors v0.9.1
 	github.com/sergelogvinov/go-proxmox-pool v0.2.1-0.20261021123807-85c979d9e23e
-	github.com/sergelogvinov/go-proxmox-rest v0.1.2-0.20261021120947-507754eb5acd
+	github.com/sergelogvinov/go-proxmox-rest v0.2.1
 	github.com/spf13/pflag v1.0.10
 	github.com/stretchr/testify v1.12.1
 	go.uber.org/multierr v1.11.0
@@ -93,7 +93,7 @@ require (
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
 	golang.org/x/crypto v0.58.0 // indirect
 	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect
-	golang.org/x/net v0.61.0 // indirect
+	golang.org/x/net v0.62.0 // indirect
 	golang.org/x/oauth2 v0.37.0 // indirect
 	golang.org/x/sync v0.24.0 // indirect
 	golang.org/x/sys v0.49.0 // indirect
@@ -114,7 +114,7 @@ require (
 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
 	k8s.io/streaming v0.37.1 // indirect
 	k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3 // indirect
-	resty.dev/v3 v3.0.0-rc.4.0.20261004062424-dabdb4c45c53 // indirect
+	resty.dev/v3 v3.0.0-rc.4.0.20261019064827-78dfc5c1dff9 // indirect
 	sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.36.0 // indirect
 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
 	sigs.k8s.io/randfill v1.0.0 // indirect
