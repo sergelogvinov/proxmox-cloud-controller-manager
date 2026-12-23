@@ -110,6 +110,11 @@ helm-unit: ## Helm Unit Tests
 	@helm template -f charts/proxmox-cloud-controller-manager/ci/values.yaml \
 		proxmox-cloud-controller-manager charts/proxmox-cloud-controller-manager >/dev/null
 
+.PHONY: helm-prepare
+helm-prepare: ## Prepare Helm Chart for Release
+	sh hack/bump-chart-version.sh proxmox-cloud-controller-manager false false true
+	yq -i '.appVersion = "$(TAG)"' charts/proxmox-cloud-controller-manager/Chart.yaml
+
 .PHONY: helm-login
 helm-login: ## Helm Login
 	@echo "${HELM_TOKEN}" | helm registry login $(REGISTRY) --username $(USERNAME) --password-stdin

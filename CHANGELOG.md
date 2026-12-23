@@ -1,4 +1,15 @@
 <a name="v0.11.0"></a>
+## [0.16.2](https://github.com/sergelogvinov/proxmox-cloud-controller-manager/compare/v0.16.1...v0.16.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* honor exclusions in external_ip_cidrs ([140c111](https://github.com/sergelogvinov/proxmox-cloud-controller-manager/commit/140c1114920bc00db64089fee8a210ee017ba78d))
+* keep ip_sort_order cidrs out of the ignore list ([8e4cecc](https://github.com/sergelogvinov/proxmox-cloud-controller-manager/commit/8e4cecc4fd27795622b0c7cf2b8889b5f6fd1067))
+* reject unknown provider types in the cloud config ([23d61a6](https://github.com/sergelogvinov/proxmox-cloud-controller-manager/commit/23d61a6a6cbc05995fcbd21bf08b9f6becd1ad71))
+* remove the right addresses when several are ignored ([faef67a](https://github.com/sergelogvinov/proxmox-cloud-controller-manager/commit/faef67a8fd1b93de81119f41fcd74743043391b1))
+* skip ipv4 link-local addresses from the qemu agent ([0c9c1d0](https://github.com/sergelogvinov/proxmox-cloud-controller-manager/commit/0c9c1d0d4dd320dd7cceb7d8b40c409dc50ffc49))
+
 ## [0.16.1](https://github.com/sergelogvinov/proxmox-cloud-controller-manager/compare/v0.16.0...v0.16.1) (2026-09-28)
 
 
