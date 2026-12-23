@@ -1,4 +1,16 @@
 <a name="v0.11.0"></a>
+## [0.17.0](https://github.com/sergelogvinov/proxmox-cloud-controller-manager/compare/v0.16.2...v0.17.0) (2026-12-23)
+
+
+### Features
+
+* case-insensitive node name resolution ([41ee4ce](https://github.com/sergelogvinov/proxmox-cloud-controller-manager/commit/41ee4cee3bd292d3e62e27fd30529061cb945e99)), refs [#366](https://github.com/sergelogvinov/proxmox-cloud-controller-manager/issues/366)
+
+
+### Bug Fixes
+
+* case-insensitively vm name ([536e4db](https://github.com/sergelogvinov/proxmox-cloud-controller-manager/commit/536e4db3822afdbc417d8334981a8f3b8e6770c0))
+
 ## [0.16.2](https://github.com/sergelogvinov/proxmox-cloud-controller-manager/compare/v0.16.1...v0.16.2) (2026-12-23)
 
 
