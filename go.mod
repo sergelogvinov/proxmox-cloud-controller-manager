@@ -7,7 +7,7 @@ go 1.27.4
 
 require (
 	github.com/pkg/errors v0.9.1
-	github.com/sergelogvinov/go-proxmox-pool v0.3.1-0.20261223084420-444aeee1208d
+	github.com/sergelogvinov/go-proxmox-pool v0.3.1-0.20261223095542-8f194eb5d419
 	github.com/sergelogvinov/go-proxmox-rest v0.3.0
 	github.com/spf13/pflag v1.1.0
 	github.com/stretchr/testify v1.12.1
