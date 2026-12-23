@@ -58,6 +58,10 @@ const (
 
 	// vmCacheTTL defines the time-to-live for cached VM information.
 	vmCacheTTL = 5 * time.Second
+
+	// nodeCacheTTL defines the time-to-live for the cached Proxmox node list,
+	// which every HA group lookup resolves node names against.
+	nodeCacheTTL = 30 * time.Second
 )
 
 type cloud struct {
@@ -90,7 +94,10 @@ func init() {
 func newCloud(config *ccmConfig.ClustersConfig) (cloudprovider.Interface, error) {
 	ctx, cancel := context.WithCancel(context.Background())
 
-	px, err := pxpool.NewProxmoxPool(config.Clusters, pxpool.WithCacheTTL(pxpool.ResourceKindVM, vmCacheTTL))
+	px, err := pxpool.NewProxmoxPool(config.Clusters,
+		pxpool.WithCacheTTL(pxpool.ResourceKindVM, vmCacheTTL),
+		pxpool.WithCacheTTL(pxpool.ResourceKindNode, nodeCacheTTL),
+	)
 	if err != nil {
 		cancel()
 
